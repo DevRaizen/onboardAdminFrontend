@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+@theme { --font-sans: "Instrument Sans", system-ui, sans-serif; }
+.field { @apply w-full rounded-md border border-neutral-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-black; }
+.btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-black px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700; }
