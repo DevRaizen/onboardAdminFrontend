@@ -21,7 +21,7 @@ export default function Inbox({ view, items, loading, error, onRefresh, onStatus
             </button>
           </div>
           <label className="relative block">
-            <Search size={16} className="absolute top-3 left-3 text-neutral-400" />
+            
             <input aria-label="Search" placeholder="Search" className="field pl-9" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
           {(

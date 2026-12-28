@@ -1,6 +1,6 @@
 import { Inbox, Users, LogOut } from 'lucide-react'
 
-const links = [{ id: 'tickets', label: 'Tickets', icon: Inbox }, { id: 'clients', label: 'Clients', icon: Users }]
+const links = [{ id: 'tickets', label: 'Customer Tickets', icon: Inbox }, { id: 'clients', label: 'OnBoard Tickets', icon: Users }]
 
 export default function Sidebar({ view, onView, data, onSignOut }) {
   const item = 'flex cursor-pointer items-center gap-3 rounded-md p-3 text-sm'

@@ -33,7 +33,6 @@ export default function Login({ onLogin, error, loading }) {
           <p className="mt-2 text-neutral-500">Enter your password to continue.</p>
           <label htmlFor="password" className="mt-8 block text-sm font-medium">Admin password</label>
           <div className="relative mt-2">
-            <KeyRound size={18} className="absolute top-3.5 left-3.5 text-neutral-400" />
             <input id="password" type={visible ? 'text' : 'password'} className="field py-3 pr-12 pl-11"
               value={password} onChange={(e) => setPassword(e.target.value)} required autoFocus />
             <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Hide password' : 'Show password'}
