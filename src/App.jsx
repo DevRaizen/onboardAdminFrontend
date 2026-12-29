@@ -29,7 +29,7 @@ export default function App() {
     setError('')
     try {
       const saved = await setStatus(view, id, status, key)
-      setData((d) => ({ ...d, [view]: d[view].map((t) => (t.id === saved.id ? saved : t)) }))
+      setData((d) => ({ ...d, [view]: d[view].map((t) => (t.id === saved.id ? { ...t, status: saved.status } : t)) }))
     } catch (e) {
       setError(e.message)
     }

@@ -1,5 +1,5 @@
 import { Mail, Building2, UserRound } from 'lucide-react'
-import { statuses } from '../lib/status.js'
+import { statuses, statusSets } from '../lib/status.js'
 
 export default function Detail({ item, onStatus }) {
   if (!item) return <section className="p-8 text-neutral-500">Select an entry to read it.</section>
@@ -9,12 +9,12 @@ export default function Detail({ item, onStatus }) {
       <h2 className="mt-2 text-2xl font-semibold break-words">{item.company ?? item.email}</h2>
       {item.status && (
         <div role="group" aria-label="Status" className="mt-5 flex flex-wrap gap-2">
-          {Object.entries(statuses).map(([value, { label, icon: Icon }]) => (
+          {statusSets[item.company ? 'clients' : 'tickets'].map((value) => { const { label, icon: Icon } = statuses[value]; return (
             <button key={value} onClick={() => onStatus(item.id, value)} aria-pressed={item.status === value}
               className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm ${item.status === value ? 'border-black bg-black text-white' : 'border-neutral-200'}`}>
               <Icon size={16} /> {label}
             </button>
-          ))}
+          )})}
         </div>
       )}
       {item.company && (

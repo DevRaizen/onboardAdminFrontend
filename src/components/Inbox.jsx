@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Search, RefreshCw } from 'lucide-react'
 import Detail from './Detail.jsx'
-import { statuses } from '../lib/status.js'
+import { statuses, statusSets } from '../lib/status.js'
 
 export default function Inbox({ view, items, loading, error, onRefresh, onStatus }) {
   const [query, setQuery] = useState('')
@@ -21,12 +21,12 @@ export default function Inbox({ view, items, loading, error, onRefresh, onStatus
             </button>
           </div>
           <label className="relative block">
-            
+            <Search size={16} className="absolute top-3 left-3 text-neutral-400" />
             <input aria-label="Search" placeholder="Search" className="field pl-9" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
           {(
             <div className="flex flex-wrap gap-1">
-              {['all', ...Object.keys(statuses)].map((s) => (
+              {['all', ...statusSets[view]].map((s) => (
                 <button key={s} onClick={() => setFilter(s)} aria-pressed={filter === s}
                   className={`cursor-pointer rounded-full px-3 py-1 text-xs ${filter === s ? 'bg-black text-white' : 'bg-neutral-100'}`}>
                   {statuses[s]?.label ?? 'All'}
